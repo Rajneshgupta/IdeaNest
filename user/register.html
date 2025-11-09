@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - IdeaNest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="../assets/img/logo/logo.png" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full bg-white shadow-sm z-50">
+        <div class="flex justify-between items-center px-4 md:px-12 lg:px-20 py-3">
+            <a href="../index.html" class="flex items-center gap-2">
+                <img src="../assets/img/logo/logo.png" alt="Logo" class="w-10 h-10 rounded-full">
+            </a>
+            <a href="../contact.html" class="flex items-center gap-2 text-gray-600 hover:text-purple-600 transition">
+                <i class="bi bi-question-circle text-xl"></i>
+                <span class="hidden sm:block font-medium">Help</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="pt-24 pb-12 px-4 md:px-12 lg:px-52">
+        <div class="grid md:grid-cols-12 gap-10">
+
+            <!-- Left Stepper -->
+            <div class="md:col-span-4 relative">
+                <div class="step-line"></div>
+                <div id="active-line" class="step-line-active"></div>
+
+                <div class="space-y-16 relative z-10">
+                    <div class="flex items-center gap-4 cursor-pointer step step-active" data-step="1">
+                        <div class="step-circle bg-blue-600 text-white">1</div>
+                        <div>
+                            <h3 class="font-semibold">Account Type</h3>
+                            <p class="text-sm text-gray-500">Choose your account type</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 cursor-pointer step opacity-60" data-step="2">
+                        <div class="step-circle bg-gray-200 text-gray-600">2</div>
+                        <div>
+                            <h3 class="font-semibold">Personal Info</h3>
+                            <p class="text-sm text-gray-500">Enter your details</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 cursor-pointer step opacity-60" data-step="3">
+                        <div class="step-circle bg-gray-200 text-gray-600">3</div>
+                        <div>
+                            <h3 class="font-semibold">Verify</h3>
+                            <p class="text-sm text-gray-500">Confirm your identity</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Right Card -->
+            <div class="md:col-span-8">
+                <!-- Step 1 -->
+                <div class="step-content bg-white sm:p-6 p-4 rounded-md shadow-lg" id="step1">
+                    <h2 class="text-2xl font-semibold mb-2 text-center">Join IdeaNest</h2>
+                    <p class="text-gray-500 mb-6 text-center">Join today and get inspired by a thriving community.</p>
+                    <p class="text-gray-700 font-medium mb-4">Choose Your Account Type <span
+                            class="text-red-500">*</span></p>
+
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <!-- Individual -->
+                        <label
+                            class="flex gap-1 items-center justify-center border-b-4 border-purple-700 dark:border-gray-600 hover:border-purple-500 dark:hover:border-purple-400 bg-purple-100 p-2 cursor-pointer transition relative">
+                            <i class="bi bi-person text-2xl text-purple-600"></i>
+                            <span class="font-semibold text-center">Individual</span>
+                            <input type="radio" name="accountType" class="hidden">
+                            <!-- Check icon when selected -->
+                            <i
+                                class="bi bi-check-circle-fill text-white bg-purple-600 rounded-full p-1 absolute top-2 right-2 hidden"></i>
+                        </label>
+
+                        <!-- Enterprise -->
+                        <label
+                            class="flex gap-1 items-center justify-center border-b-4 border-gray-700 dark:border-gray-600 hover:border-gray-500 dark:hover:border-gray-400 p-2 cursor-not-allowed transition relative opacity-50">
+                            <i class="bi bi-lock text-2xl text-gray-400"></i>
+                            <span class="font-semibold text-gray-400 text-center">Enterprise</span>
+                            <input type="radio" name="accountType" class="hidden" disabled>
+                        </label>
+                    </div>
+
+                    <p class="text-gray-700 font-medium mb-4"> Which option best describes you? <span
+                            class="text-red-500">*</span></p>
+
+                    <div class="grid sm:grid-cols-3 gap-4 mb-6">
+                        <!-- Student -->
+                        <label
+                            class="flex flex-col items-center border-2 border-purple-500 hover:border-purple-600 p-3 rounded-xl cursor-pointer transition">
+                            <i class="bi bi-mortarboard text-3xl text-purple-500 mb-1"></i>
+                            <span class="font-semibold text-gray-700">Student</span>
+                            <input type="radio" name="role" class="hidden">
+                        </label>
+
+                        <!-- Teacher -->
+                        <label
+                            class="flex flex-col items-center border-2 border-purple-500 hover:border-purple-600 p-3 rounded-xl cursor-pointer transition">
+                            <i class="bi bi-person-badge text-3xl text-purple-500 mb-1"></i>
+                            <span class="font-semibold text-gray-700">Teacher</span>
+                            <input type="radio" name="role" class="hidden">
+                        </label>
+
+                        <!-- Professional -->
+                        <label
+                            class="flex flex-col items-center border-2 border-purple-500 hover:border-purple-600 p-3 rounded-xl cursor-pointer transition">
+                            <i class="bi bi-briefcase text-3xl text-purple-500 mb-1"></i>
+                            <span class="font-semibold text-gray-700">Professional</span>
+                            <input type="radio" name="role" class="hidden">
+                        </label>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <button
+                            class="text-gray-700 border border-gray-300 px-5 py-2 rounded-lg hover:bg-purple-100 transition">Have
+                            an account?</button>
+                        <button onclick="nextStep(2)"
+                            class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition font-medium">
+                            Continue
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-content bg-white sm:p-6 p-4 rounded-md shadow-lg hidden" id="step2">
+                    <h2 class="text-2xl font-semibold mb-2">Personal Information</h2>
+                    <p class="text-gray-500 mb-3">Enter your basic information to create your profile.</p>
+
+                    <form class="grid md:grid-cols-2 gap-4">
+                        <!-- First Name -->
+                        <div class="md:col-span-1 col-span-2">
+                            <label class="form-label">
+                                First Name <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" required class="form-control" placeholder="Enter your first name">
+                        </div>
+
+                        <!-- Last Name -->
+                        <div class="md:col-span-1 col-span-2">
+                            <label class="form-label">
+                                Last Name <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" required class="form-control" placeholder="Enter your last name">
+                        </div>
+
+                        <!-- Username -->
+                        <div class="md:col-span-1 col-span-2">
+                            <label class="form-label">
+                                Username <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" required class="form-control" placeholder="Choose a username">
+                        </div>
+
+                        <!-- Mobile Number -->
+                        <div class="md:col-span-1 col-span-2">
+                            <label class="form-label">
+                                Mobile Number <span class="text-red-500">*</span>
+                            </label>
+                            <input type="tel" required class="form-control" placeholder="Enter your mobile number">
+                        </div>
+
+                        <!-- Date of Birth -->
+                        <div class="md:col-span-1 col-span-2">
+                            <label class="form-label">
+                                Date of Birth <span class="text-red-500">*</span>
+                            </label>
+                            <input type="date" required class="form-control">
+                        </div>
+
+                        <!-- Email -->
+                        <div class="md:col-span-1 col-span-2">
+                            <label class="form-label">
+                                Email Address <span class="text-red-500">*</span>
+                            </label>
+                            <input type="email" required class="form-control" placeholder="Enter your email">
+                        </div>
+
+                        <!-- City -->
+                        <div class="col-span-2">
+                            <label class="form-label">
+                                City <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" required class="form-control" placeholder="Enter your city">
+                        </div>
+
+                        <!-- Password -->
+                        <div class="col-span-2">
+                            <label class="form-label">
+                                Password <span class="text-red-500">*</span>
+                            </label>
+                            <input type="password" required class="form-control" placeholder="Create a password">
+                        </div>
+                    </form>
+
+                    <div class="mt-8 flex justify-between">
+                        <button onclick="nextStep(1)"
+                            class="border px-6 py-2 rounded-lg hover:bg-purple-100 transition font-medium">
+                            Back
+                        </button>
+                        <button onclick="nextStep(3)"
+                            class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition font-medium">
+                            Continue
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-content bg-white sm:p-6 p-4 rounded-md shadow-lg hidden" id="step3">
+                    <h2 class="text-2xl font-semibold mb-3">Verify Your Account</h2>
+                    <p class="text-gray-500 mb-12">
+                        We’ve sent a 4-digit verification code to <span id="user-email"
+                            class="font-medium">user@example.com</span>.
+                    </p>
+
+                    <div class="flex justify-center gap-3 mb-8">
+                        <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*"
+                            class="otp-input sm:w-20 w-14 sm:h-16 h-14 text-center text-xl border border-gray-300 rounded-md focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none">
+                        <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*"
+                            class="otp-input sm:w-20 w-14 sm:h-16 h-14 text-center text-xl border border-gray-300 rounded-md focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none">
+                        <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*"
+                            class="otp-input sm:w-20 w-14 sm:h-16 h-14 text-center text-xl border border-gray-300 rounded-md focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none">
+                        <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*"
+                            class="otp-input sm:w-20 w-14 sm:h-16 h-14 text-center text-xl border border-gray-300 rounded-md focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none">
+                    </div>
+
+                    <div class="flex justify-center gap-4 text-sm text-purple-600 mb-10">
+                        <button id="resend-otp" class="hover:underline">Resend OTP</button>
+                        <button id="change-number" class="hover:underline">Change Number</button>
+                    </div>
+
+                    <div class="mt-8 flex justify-between">
+                        <button onclick="nextStep(2)"
+                            class="border px-6 py-2 rounded-lg hover:bg-purple-100 transition font-medium">
+                            Back
+                        </button>
+                        <a href="../thankyou/index.html"
+                            class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition font-medium">
+                            Verify & Finish
+                    </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-center py-3 text-sm text-gray-500 border-t mt-auto">
+        © 2025 IdeaNest. All rights reserved.
+    </footer>
+
+    <!-- Modal for Change Number -->
+    <div id="changeNumberModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+        <div class="bg-white rounded-xl p-6 w-96">
+            <h3 class="text-xl font-semibold mb-4">Change Phone Number</h3>
+            <input type="text" id="new-number" placeholder="Enter new number"
+                class="w-full border border-gray-300 rounded-lg p-2 mb-4 focus:outline-none focus:ring-1 focus:ring-blue-500">
+            <div class="flex justify-end gap-2">
+                <button id="closeModal" class="px-4 py-2 rounded-lg border hover:bg-gray-100 transition">Cancel</button>
+                <button id="saveNumber"
+                    class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition">Save</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        const steps = document.querySelectorAll('.step');
+        const contents = document.querySelectorAll('.step-content');
+        const activeLine = document.getElementById('active-line');
+
+        function nextStep(step) {
+            // Hide all step contents
+            contents.forEach(c => c.classList.add('hidden'));
+            document.getElementById(`step${step}`).classList.remove('hidden');
+
+            // Update step states
+            steps.forEach(s => {
+                const num = parseInt(s.dataset.step);
+                const circle = s.querySelector('.step-circle');
+
+                s.classList.remove('step-active', 'step-complete', 'opacity-60');
+                circle.innerHTML = num; // reset circle number
+
+                if (num < step) {
+                    s.classList.add('step-complete');
+                    circle.innerHTML = '<i class="bi bi-check-lg"></i>'; // check icon
+                } else if (num === step) {
+                    s.classList.add('step-active');
+                } else {
+                    s.classList.add('opacity-60');
+                }
+            });
+
+            // Animate green line progress
+            const lineHeight = ((step - 1) / (steps.length - 1)) * 100;
+            activeLine.style.height = `${lineHeight}%`;
+        }
+
+        // Initialize default step
+        nextStep(1);
+
+        // OTP auto-focus and numeric only
+        const otpInputs = document.querySelectorAll('.otp-input');
+        otpInputs.forEach((input, i) => {
+            input.addEventListener('input', (e) => {
+                const value = e.target.value.replace(/[^0-9]/g, ''); // Only numeric
+                e.target.value = value;
+                if (value && i < otpInputs.length - 1) {
+                    otpInputs[i + 1].focus();
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === "Backspace" && !e.target.value && i > 0) {
+                    otpInputs[i - 1].focus();
+                }
+            });
+        });
+
+        // Resend OTP with 30s cooldown
+        const resendBtn = document.getElementById('resend-otp');
+        let resendTimer;
+
+        function startResendTimer() {
+            let timeLeft = 30; // seconds
+            resendBtn.disabled = true;
+            resendBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            resendBtn.textContent = `Resend OTP (${timeLeft}s)`;
+
+            resendTimer = setInterval(() => {
+                timeLeft--;
+                resendBtn.textContent = `Resend OTP (${timeLeft}s)`;
+                if (timeLeft <= 0) {
+                    clearInterval(resendTimer);
+                    resendBtn.disabled = false;
+                    resendBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    resendBtn.textContent = 'Resend OTP';
+                }
+            }, 1000);
+        }
+
+        resendBtn.addEventListener('click', () => {
+            alert('OTP resent to your email!');
+            otpInputs.forEach(input => input.value = ''); // Clear previous OTP
+            otpInputs[0].focus();
+            startResendTimer();
+        });
+
+        // Initialize timer on page load if needed
+
+        // Change number modal
+        const modal = document.getElementById('changeNumberModal');
+        document.getElementById('change-number').addEventListener('click', () => {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        });
+
+        document.getElementById('closeModal').addEventListener('click', () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+
+        document.getElementById('saveNumber').addEventListener('click', () => {
+            const newNumber = document.getElementById('new-number').value;
+            if (newNumber) {
+                alert('Number changed to: ' + newNumber);
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        });
+    </script>
+</body>
+
+</html>

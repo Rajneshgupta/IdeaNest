@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ideanest | Inbox</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="../assets/img/logo/logo.png" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- EmojiOneArea Plugin -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/emojionearea@3.4.2/dist/emojionearea.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/emojionearea@3.4.2/dist/emojionearea.min.js"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        /* Replace ❌ with emoji icon 😊 */
+        .emojionearea .emojionearea-button-close {
+            width: 22px;
+            height: 22px;
+            background: none !important;
+            font-size: 18px;
+            text-align: center;
+            line-height: 22px;
+        }
+
+        .emojionearea .emojionearea-button-close::before {
+            content: "😊";
+            /* Replace X with emoji */
+            color: #b5b3b6;
+            /* purple tone */
+        }
+
+        /* Optional: hover effect */
+        .emojionearea .emojionearea-button-close:hover::before {
+            color: #9333ea;
+            transform: scale(1.2);
+            transition: 0.2s;
+        }
+
+        .emojionearea .emojionearea-editor {
+            min-height: 0em !important;
+        }
+
+        .emojionearea .emojionearea-button {
+            z-index: 5;
+            position: absolute;
+            right: 18px;
+            top: 11px;
+            width: 16px;
+            height: 16px;
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+    <!-- ===== Left Sidebar (desktop) ===== -->
+    <aside
+        class="hidden md:flex fixed top-0 left-0 h-screen w-20 bg-white border-r border-gray-200 shadow-md flex-col justify-between z-40">
+
+        <!-- Top Icons -->
+        <div class="flex flex-col items-center mt-4 space-y-6">
+            <a href="../index.html" class="pb-4"><img src="/assets/img/logo/logo.png" alt="Logo"
+                    class="h-10 w-10 object-contain rounded-full overflow-hidden"></a>
+            <a href="../index.html" class="p-2 text-dark-800 hover:text-purple-800"><i
+                    class="bi bi-house text-2xl"></i></a>
+            <a href="../explore.html" class="p-2 text-dark-800 hover:text-purple-800"><i
+                    class="bi bi-compass text-2xl"></i></a>
+            <a href="../user/post/create.html" class="p-2 text-dark-800 hover:text-purple-800"><i
+                    class="bi bi-plus-square" style="font-size: 1.40rem;"></i></a>
+            <a href="../user/notification.html" class="p-2 text-dark-800 hover:text-purple-800"><i
+                    class="bi bi-bell text-2xl"></i></a>
+            <a href="../user/inbox.html" class="p-2 text-dark-800 hover:text-purple-800"><i
+                    class="bi bi-chat-dots text-2xl"></i></a>
+        </div>
+
+        <!-- Bottom Icons -->
+        <div class="flex flex-col items-center mb-4 space-y-6">
+            <a href="../user/setting/profile.html" class="p-2 text-dark-800 hover:text-purple-800"><i
+                    class="bi bi-gear text-2xl"></i></a>
+            <a href="../about.html" class="p-2 text-dark-800 hover:text-purple-800"><i
+                    class="bi bi-three-dots text-2xl"></i></a>
+        </div>
+    </aside>
+
+    <!-- ===== Bottom Icon Bar (mobile) ===== -->
+    <nav
+        class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-200 shadow-md flex justify-around items-center py-2 md:hidden">
+        <a href="../index.html" class="text-dark-800 hover:text-blue-500"><i class="bi bi-house text-2xl"></i></a>
+        <a href="../explore.html" class="text-dark-800 hover:text-blue-500"><i class="bi bi-compass text-2xl"></i></a>
+        <a href="../user/post/create.html" class="text-dark-800 hover:text-blue-500"><i
+                class="bi bi-plus-square text-2xl"></i></a>
+        <a href="./notification.html" class="text-dark-800 hover:text-blue-500"><i class="bi bi-bell text-2xl"></i></a>
+        <a href="../user/inbox.html" class="text-dark-800 hover:text-blue-500"><i
+                class="bi bi-envelope text-2xl"></i></a>
+    </nav>
+
+    <main class="pt-2 md:ml-20 px-6 pb-5">
+        <div class="grid grid-cols-12 border rounded-md">
+            <!-- Left Sidebar -->
+            <div class="col-span-12 md:col-span-3 border-r border-gray-200 bg-white">
+                <!-- Search with Filter Button -->
+                <div class="flex gap-2 items-center p-3 py-2 border-b border-gray-200">
+                    <div class="relative w-full max-w-sm">
+                        <i class="bi bi-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                        <input id="searchInput" type="text" placeholder="Search users..."
+                            class="w-full pl-10 pr-4 py-[7px] border border-gray-300 rounded-full text-sm focus:outline-none focus:ring-1 focus:ring-purple-500 focus:border-transparent" />
+                    </div>
+
+                    <div class="">
+                        <!-- Filter Button -->
+                        <button id="filterBtn"
+                            class="w-9 h-9 flex items-center justify-center rounded-full border border-gray-300 text-gray-500 hover:bg-gray-100 focus:outline-none">
+                            <!-- Filter icon (Heroicons funnel) -->
+                            <i class="bi bi-funnel"></i>
+                        </button>
+
+                        <!-- Filter Dropdown -->
+                        <div id="filterDropdown"
+                            class="hidden absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-md z-20">
+                            <ul class="py-2 text-sm text-gray-700">
+                                <li><button class="w-full text-left px-4 py-2 hover:bg-gray-100">Online</button></li>
+                                <li><button class="w-full text-left px-4 py-2 hover:bg-gray-100">Offline</button></li>
+                                <li><button class="w-full text-left px-4 py-2 hover:bg-gray-100">Favorites</button></li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+                <!-- Users List -->
+                <div class="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100"
+                    style="height: calc(100vh - 80px);">
+                    <ul id="userList" class="divide-y divide-gray-100">
+                        <!-- Active user -->
+                        <li
+                            class="flex items-center p-2 cursor-pointer group relative border-l-4 border-purple-500 bg-purple-50 hover:bg-purple-100">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Shailendra</span>
+                                    <span class="text-xs text-gray-500">4:12 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Hey there how You! 😀</p>
+                            </div>
+                        </li>
+
+                        <!-- Repeat same for other users -->
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 cursor-pointer group relative hover:bg-purple-50">
+                            <img src="/assets/img/logo/user.png" alt="user" class="w-10 h-10 rounded-full mr-2" />
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-900">Amit Sharma</span>
+                                    <span class="text-xs text-gray-500">3:47 PM</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">Let’s catch up later!</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Chat Container -->
+            <div class="col-span-12 md:col-span-9 flex flex-col h-[calc(100vh-15px)] bg-gray-50">
+                <!-- 💬 Chat Header -->
+                <div class="flex items-center justify-between bg-white p-3 py-1.5 border-b border-gray-200 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <img src="/assets/img/logo/user.png" alt="User" class="w-10 h-10 rounded-full" />
+                        <div class="leading-[0px]">
+                            <h2 class="text-sm font-semibold text-gray-900">Shailendra</h2>
+                            <span class="text-xs text-gray-500">Active 5 minutes ago</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 text-gray-600 text-lg">
+                        <i class="bi bi-telephone cursor-pointer hover:text-purple-600"></i>
+                        <i class="bi bi-camera-video cursor-pointer hover:text-purple-600"></i>
+                        <i class="bi bi-three-dots-vertical cursor-pointer hover:text-purple-600"></i>
+                    </div>
+                </div>
+
+                <!-- 💭 Chat Body -->
+                <!-- Chat Body -->
+                <div
+                    class="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 h-[calc(100vh-80px)]">
+
+                    <!-- RECEIVED MESSAGE -->
+                    <div class="flex items-start gap-2">
+                        <img src="/assets/img/logo/user.png" alt="User" class="w-8 h-8 rounded-full" />
+                        <div
+                            class="relative max-w-[70%] bg-white border border-gray-200 rounded-2xl rounded-tl-none p-3 shadow-sm group">
+                            <p class="text-sm text-gray-800">Hey there! How are you doing? 😀</p>
+                            <div class="flex items-center justify-end mt-1 space-x-1 text-[10px] text-gray-400">
+                                <span>4:12 PM</span>
+                                <i class="bi bi-check2 text-gray-400"></i>
+                            </div>
+
+                            <!-- Chevron icon (appears only on hover) -->
+                            <button
+                                class="absolute top-1 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-gray-400 hover:text-gray-600"
+                                onclick="toggleDropdown(this)">
+                                <i class="bi bi-chevron-down text-sm"></i>
+                            </button>
+
+                            <!-- Dropdown -->
+                            <div
+                                class="absolute right-0 top-8 bg-white border border-gray-200 rounded-lg shadow-md w-32 opacity-0 scale-95 pointer-events-none transition-all duration-300 origin-top-right">
+                                <ul class="text-sm text-gray-700 divide-y divide-gray-100">
+                                    <li class="p-2 hover:bg-gray-100 cursor-pointer">Reply</li>
+                                    <li class="p-2 hover:bg-gray-100 cursor-pointer">Forward</li>
+                                    <li class="p-2 hover:bg-gray-100 cursor-pointer">Delete</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SENT MESSAGE -->
+                    <div class="flex justify-end items-start gap-2">
+                        <div
+                            class="relative max-w-[70%] bg-purple-600 text-white rounded-2xl rounded-tr-none p-3 shadow-sm group">
+                            <p class="text-sm">I’m good! What about you?</p>
+                            <div class="flex items-center justify-end mt-1 space-x-1 text-[10px] text-purple-200">
+                                <span>4:13 PM</span>
+                                <i class="bi bi-check2-all text-purple-200"></i>
+                            </div>
+
+                            <!-- Chevron icon (appears only on hover) -->
+                            <button
+                                class="absolute top-1 left-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-purple-200 hover:text-white"
+                                onclick="toggleDropdown(this)">
+                                <i class="bi bi-chevron-down text-sm"></i>
+                            </button>
+
+                            <!-- Dropdown -->
+                            <div
+                                class="absolute right-[207px] top-0 bg-white border border-gray-200 rounded-lg shadow-md w-32 opacity-0 scale-95 pointer-events-none transition-all duration-300 origin-top-left">
+                                <ul class="text-sm text-gray-700 divide-y divide-gray-100">
+                                    <li class="p-2 hover:bg-gray-100 cursor-pointer">Edit</li>
+                                    <li class="p-2 hover:bg-gray-100 cursor-pointer">Forward</li>
+                                    <li class="p-2 hover:bg-gray-100 cursor-pointer">Delete</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <img src="/assets/img/logo/user.png" alt="User" class="w-8 h-8 rounded-full" />
+                    </div>
+                </div>
+
+
+                <!-- ✏️ Chat Footer -->
+                <div class="bg-white border-t border-gray-200 px-4 py-2 flex items-center gap-2">
+                    <!-- Emoji Button -->
+
+
+                    <!-- File Upload -->
+                    <label for="fileUpload"
+                        class="cursor-pointer text-2xl text-gray-500 hover:text-purple-600 transition-colors duration-200">
+                        <i class="bi bi-paperclip"></i>
+                    </label>
+                    <input id="fileUpload" type="file" class="hidden" />
+
+                    <!-- Message Input -->
+                    <div class="flex-1 relative">
+                        <textarea id="messageInput" rows="1" placeholder="Type a message..."
+                            class="w-full resize-none border border-gray-300 rounded-full py-2 px-4 text-sm focus:outline-none focus:ring-1 focus:ring-purple-500 transition-all duration-200 placeholder-gray-400 pr-10"></textarea>
+                    </div>
+
+                    <!-- Send Button -->
+                    <button id="sendBtn"
+                        class="bg-purple-600 text-white rounded-full w-9 h-9 flex items-center justify-center hover:bg-purple-700 transition-all duration-200 shadow-sm">
+                        <i class="bi bi-send text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="../assets/js/main.js"></script>
+
+    <script>
+        function toggleDropdown(btn) {
+            const dropdown = btn.parentElement.querySelector("div.absolute.bg-white");
+            const allDropdowns = document.querySelectorAll("div.absolute.bg-white");
+
+            // Close all other dropdowns
+            allDropdowns.forEach(d => {
+                if (d !== dropdown) {
+                    d.style.opacity = "0";
+                    d.style.transform = "scale(0.95)";
+                    d.style.pointerEvents = "none";
+                }
+            });
+
+            // Toggle this dropdown
+            const isVisible = dropdown.style.opacity === "1";
+            dropdown.style.opacity = isVisible ? "0" : "1";
+            dropdown.style.transform = isVisible ? "scale(0.95)" : "scale(1)";
+            dropdown.style.pointerEvents = isVisible ? "none" : "auto";
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener("click", e => {
+            if (!e.target.closest(".group")) {
+                document.querySelectorAll("div.absolute.bg-white").forEach(d => {
+                    d.style.opacity = "0";
+                    d.style.transform = "scale(0.95)";
+                    d.style.pointerEvents = "none";
+                });
+            }
+        });
+    </script>
+    <script>
+        $(document).ready(function () {
+            var emojiPicker = $("#messageInput").emojioneArea({
+                pickerPosition: "top",
+                tonesStyle: "bullet"
+            }).data("emojioneArea");
+
+            emojiPicker.hidePicker();
+
+            // Toggle picker on emoji button click
+            $("#emojiBtn").on("click", function (e) {
+                e.stopPropagation();
+                if ($(".emojionearea-picker").is(":visible")) {
+                    emojiPicker.hidePicker();
+                } else {
+                    emojiPicker.showPicker();
+                }
+            });
+
+            // Close emoji picker on click outside
+            $(document).on("click", function (e) {
+                if (!$(e.target).closest('.emojionearea-picker, #emojiBtn, .emojionearea-editor').length) {
+                    emojiPicker.hidePicker();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support Ticket Details | IdeaNest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="../../assets/img/logo/logo.png" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+    <!-- Header -->
+    <header class="bg-white shadow-sm px-4 md:px-12 lg:px-20 py-2 flex justify-between items-center sticky top-0 z-10">
+        <div>
+            <h1 class="text-xl font-semibold text-gray-800 flex items-center gap-2">
+                <i class="bi bi-life-preserver text-purple-600 text-xl"></i>
+                Support Ticket
+            </h1>
+            <p class="text-sm text-gray-500">Ticket ID: <span class="font-medium text-gray-700">#ST00029</span></p>
+        </div>
+
+        <a href="../support-tickets/index.html"
+            class="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm px-3 py-1.5 rounded-md transition">
+            <i class="bi bi-arrow-left"></i> Back
+        </a>
+    </header>
+
+    <div class="grid md:grid-cols-12 gap-6 px-4 md:px-12 lg:px-20">
+        <div class="col-span-9">
+            <!-- Ticket Summary Card -->
+            <section class="py-4">
+                <div class="bg-white rounded-md shadow-sm space-y-5 p-4">
+                    <!-- Title & Status -->
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b pb-4">
+                        <div>
+                            <h2 class="text-xl font-semibold text-gray-900">Login Issue</h2>
+                            <p class="text-sm text-gray-500 mt-1">
+                                Category: <span class="font-medium text-gray-700">Technical Support</span>
+                            </p>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <span
+                                class="inline-flex items-center gap-1 bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs font-medium">
+                                <i class="bi bi-hourglass-split text-sm"></i> Pending
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Info Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                        <div>
+                            <p class="text-gray-500">Created On</p>
+                            <p class="font-medium text-gray-800">2025-10-15</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-500">Last Updated</p>
+                            <p class="font-medium text-gray-800">2025-10-18</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-500">Priority</p>
+                            <p class="font-medium text-red-600 flex items-center gap-1">
+                                <i class="bi bi-flag-fill text-red-500 text-xs"></i> High
+                            </p>
+                        </div>
+                        <div>
+                            <p class="text-gray-500">Assigned To</p>
+                            <p class="font-medium text-gray-800">John Smith</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Conversation Section -->
+            <section class="pb-5">
+                <div class="bg-white rounded-md shadow-sm space-y-5 p-2">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold mb-5 flex items-center gap-2 text-gray-900">
+                            <i class="bi bi-chat-dots text-purple-600"></i> Conversation
+                        </h3>
+
+                        <!-- Conversation Messages -->
+                        <div class="space-y-5">
+                            <!-- User Message -->
+                            <div class="flex items-start gap-3">
+                                <div
+                                    class="bg-purple-600 hover:bg-purple-700 text-white w-10 h-10 rounded-full flex items-center justify-center transition flex-shrink-0">
+                                    <i class="bi bi-person-fill text-lg"></i>
+                                </div>
+                                <div class="bg-gray-100 p-4 rounded-lg shadow-sm w-full">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="font-semibold">Rajnish Gupta</span>
+                                        <span class="text-xs text-gray-500">Oct 15, 2025 • 10:45 AM</span>
+                                    </div>
+                                    <p class="text-sm text-gray-700 leading-relaxed">
+                                        I’m unable to log in to my account. It says “incorrect password” even though I’m
+                                        sure it’s
+                                        correct.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Support Reply -->
+                            <div class="flex items-start gap-3 justify-end">
+                                <div class="bg-gray-100 p-4 rounded-lg shadow-sm w-full sm:w-4/5">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="font-semibold text-purple-600">Support Team</span>
+                                        <span class="text-xs text-gray-500">Oct 15, 2025 • 11:10 AM</span>
+                                    </div>
+                                    <p class="text-sm text-gray-700 leading-relaxed">
+                                        Thanks for reaching out. Please try resetting your password using the “Forgot
+                                        Password” option
+                                        and let us know if it helps.
+                                    </p>
+                                </div>
+                                <div
+                                    class="bg-purple-600 hover:bg-purple-700 text-white w-10 h-10 rounded-full flex items-center justify-center transition flex-shrink-0">
+                                    <i class="bi bi-headset text-lg"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Message Input -->
+                    </div>
+                    <div class="bg-gray-100 rounded-xl p-2 flex items-center gap-2 shadow-inner">
+                        <input type="text" placeholder="Enter Message"
+                            class="flex-1 bg-white rounded-md px-4 py-2 text-sm text-gray-700 focus:outline-none focus:ring-1 focus:ring-purple-500" />
+                        <button
+                            class="bg-purple-600 hover:bg-purple-700 text-white w-10 h-10 rounded-full flex items-center justify-center transition">
+                            <i class="bi bi-send text-lg"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+        <div class="col-span-3 hidden md:flex justify-center items-center">
+            <div class="w-80 h-80 flex justify-center items-center">
+                <img src="/assets/img/banner/chat-bro.png" alt="Chat Illustration"
+                    class="w-full h-full object-contain" />
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black text-center py-3 text-sm text-gray-500 border-t mt-auto">
+        © 2025 IdeaNest. All rights reserved.
+    </footer>
+
+</body>
+
+</html>

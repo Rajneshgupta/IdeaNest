@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ideanest | Experiences</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="../../assets/img/logo/logo.png" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        /* Custom Shadow for cards */
+        .custom-shadow {
+            box-shadow: 0px 3px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Sidebar active state */
+        .sidebar-active {
+            background: #f3f4f6;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+    <!-- ===== Left Sidebar (desktop) ===== -->
+    <aside
+        class="hidden md:flex fixed top-0 left-0 h-screen w-20 bg-white border-r border-gray-200 shadow-md flex-col justify-between z-40">
+
+        <!-- Top Icons -->
+        <div class="flex flex-col items-center mt-4 space-y-6">
+            <a href="../../index.html" class="pb-4"><img src="/assets/img/logo/logo.png" alt="Logo"
+                    class="h-10 w-10 object-contain rounded-full overflow-hidden"></a>
+            <a href="../../index.html" class="p-2 text-dark-800 hover:text-purple-800"><i
+                    class="bi bi-house text-2xl"></i></a>
+            <a href="../../explore.html" class="p-2 text-dark-800 hover:text-purple-800"><i
+                    class="bi bi-compass text-2xl"></i></a>
+            <a href="../post/create.html" class="p-2 text-dark-800 hover:text-purple-800"><i class="bi bi-plus-square"
+                    style="font-size: 1.40rem;"></i></a>
+            <a href="../notification.html" class="p-2 text-dark-800 hover:text-purple-800"><i
+                    class="bi bi-bell text-2xl"></i></a>
+            <a href="../inbox.html" class="p-2 text-dark-800 hover:text-purple-800"><i
+                    class="bi bi-chat-dots text-2xl"></i></a>
+        </div>
+
+        <!-- Bottom Icons -->
+        <div class="flex flex-col items-center mb-4 space-y-6">
+            <a href="./profile.html" class="p-2 text-dark-800 hover:text-purple-800"><i
+                    class="bi bi-gear text-2xl"></i></a>
+            <a href="../../about.html" class="p-2 text-dark-800 hover:text-purple-800"><i
+                    class="bi bi-three-dots text-2xl"></i></a>
+        </div>
+    </aside>
+
+    <!-- ===== Bottom Icon Bar (mobile) ===== -->
+    <nav
+        class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-200 shadow-md flex justify-around items-center py-2 md:hidden">
+        <a href="../../index.html" class="text-dark-800 hover:text-blue-500"><i class="bi bi-house text-2xl"></i></a>
+        <a href="../../explore.html" class="text-dark-800 hover:text-blue-500"><i
+                class="bi bi-compass text-2xl"></i></a>
+        <a href="../post/create.html" class="text-dark-800 hover:text-blue-500"><i
+                class="bi bi-plus-square text-2xl"></i></a>
+        <a href="../notification.html" class="text-dark-800 hover:text-blue-500"><i class="bi bi-bell text-2xl"></i></a>
+        <a href="../inbox.html" class="text-dark-800 hover:text-blue-500"><i class="bi bi-envelope text-2xl"></i></a>
+    </nav>
+
+    <!-- ===== Top Header ===== -->
+    <header
+        class="fixed top-0 left-0 md:left-20 right-0 z-30 flex items-center gap-3 sm:px-6 px-4 py-3 bg-white shadow-md">
+        <!-- Search with dropdown -->
+        <div class="relative flex-1">
+            <div class="flex items-center bg-gray-100 rounded-lg h-11 px-3">
+                <i class="bi bi-search text-gray-600 text-lg mr-2"></i>
+                <input id="searchInput" type="text" placeholder="Search"
+                    class="w-full bg-transparent border-none outline-none text-sm placeholder-gray-500">
+            </div>
+            <!-- Dropdown suggestions -->
+            <div id="searchDropdown"
+                class="hidden absolute left-0 mt-1 w-full bg-white border border-gray-200 rounded-lg shadow-lg">
+                <a href="#" class="block px-4 py-2 hover:bg-gray-100 text-sm">Result 1</a>
+                <a href="#" class="block px-4 py-2 hover:bg-gray-100 text-sm">Result 2</a>
+                <a href="#" class="block px-4 py-2 hover:bg-gray-100 text-sm">Result 3</a>
+            </div>
+        </div>
+
+        <!-- Profile Dropdown -->
+        <div id="profileMenu" class="relative flex items-center gap-2 cursor-pointer select-none">
+            <!-- Profile Image -->
+            <div class="w-10 h-10 rounded-full overflow-hidden border border-purple-600 p-[2px]">
+                <img src="/assets/img/logo/user.png" alt="Profile" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Name and Destination -->
+            <div class="hidden md:flex flex-col">
+                <span class="font-medium text-dark-700">Rajneesh Gupta</span>
+                <span class="text-xs text-gray-500">Designer</span>
+            </div>
+
+            <!-- Chevron -->
+            <i class="bi bi-chevron-down text-gray-600 text-base hidden md:inline"></i>
+
+            <!-- Dropdown Menu -->
+            <div id="profileDropdown"
+                class="hidden absolute right-0 top-full mt-2 w-48 bg-white border border-gray-200 rounded-md p-2 shadow-lg">
+                <a href="../../user-details.html" class="block px-4 py-2 text-sm hover:bg-gray-100 rounded"><i
+                        class="bi bi-person text-sm mr-2"></i>Profile</a>
+                <a href="./profile.html" class="block px-4 py-2 text-sm hover:bg-gray-100 rounded"><i
+                        class="bi bi-gear text-sm mr-2"></i>Settings</a>
+                <a href="../support-tickets/index.html" class="block px-4 py-2 text-sm hover:bg-gray-100 rounded"><i
+                        class="bi bi-ticket text-sm mr-2"></i>Tickets</a>
+                <a href="../../admin/login.html" class="block px-4 py-2 text-sm hover:bg-gray-100 rounded"><i
+                        class="bi bi-box-arrow-left text-sm mr-2"></i>Relogin
+                    as Admin</a>
+                <a href="../../user/login.html" class="block px-4 py-2 text-sm hover:bg-gray-100 rounded"><i
+                        class="bi bi-box-arrow-right text-sm mr-2"></i>Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-[4.3rem] md:ml-20 sm:px-6 px-4 sm:pb-5 pb-14">
+        <!-- horizontal scroll container -->
+        <div class="grid grid-cols-12 gap-5 pt-4">
+
+            <!-- Sidebar -->
+            <aside class="col-span-12 md:col-span-3 bg-white space-y-4">
+                <!-- Settings Section -->
+                <div>
+                    <h4 class="text-base text-gray-600 mb-3 font-semibold">Settings</h4>
+                    <ul class="space-y-0.9">
+                        <li>
+                            <a href="./profile.html"
+                                class=" flex items-center gap-2 px-3 py-2 text-[15px] font-medium bg-purple-50 text-purple-700 relative transition-all duration-300 hover:bg-purple-100">
+                                <i class="bi bi-person text-base"></i>
+                                Edit Profile
+                                <span class="absolute left-0 top-0 h-full w-1 bg-purple-600 rounded-r"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./preference.html"
+                                class="flex items-center gap-2 px-3 py-2 text-[15px] font-medium text-gray-800 transition-all duration-300 hover:bg-gray-100 hover:text-gray-900">
+                                <i class="bi bi-sliders text-base"></i>
+                                My Preferences
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./skill.html"
+                                class="flex items-center gap-2 px-3 py-2 text-[15px] font-medium text-gray-800 transition-all duration-300 hover:bg-gray-100 hover:text-gray-900">
+                                <i class="bi bi-lightbulb text-base"></i>
+                                My Skills
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./experience.html"
+                                class="flex items-center gap-2 px-3 py-2 text-[15px] font-medium text-gray-800 transition-all duration-300 hover:bg-gray-100 hover:text-gray-900">
+                                <i class="bi bi-briefcase text-base"></i>
+                                My Experiences
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./portfolio.html"
+                                class="flex items-center gap-2 px-3 py-2 text-[15px] font-medium text-gray-800 transition-all duration-300 hover:bg-gray-100 hover:text-gray-900">
+                                <i class="bi bi-folder text-base"></i>
+                                My Portfolios
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./education.html"
+                                class="flex items-center gap-2 px-3 py-2 text-[15px] font-medium text-gray-800 transition-all duration-300 hover:bg-gray-100 hover:text-gray-900">
+                                <i class="bi bi-mortarboard text-base"></i>
+                                My Educations
+                            </a>
+                        </li>
+                        <li>
+                            <a href="javascript:void();"
+                                class="flex items-center gap-2 px-3 py-2 text-[15px] font-medium text-gray-400 cursor-not-allowed bg-gray-100">
+                                <i class="bi bi-calendar-event text-base"></i>
+                                My Slots
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./change-password.html"
+                                class="flex items-center gap-2 px-3 py-2 text-[15px] font-medium text-gray-800 transition-all duration-300 hover:bg-gray-100 hover:text-gray-900">
+                                <i class="bi bi-shield-lock text-base"></i>
+                                Change Password
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Resources Section -->
+                <div>
+                    <h4 class="text-base text-gray-600 mb-2 font-semibold">Resources</h4>
+                    <p class="ps-2 font-medium mb-1">Legal</p>
+                    <ul class="space-y-1 ps-4">
+                        <li>
+                            <a href="../../privacy-policy.html"
+                                class="text-xs text-gray-800 font-medium hover:text-purple-700 transition-colors duration-300">
+                                Community Guidelines
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../../privacy-policy.html"
+                                class="text-xs text-gray-800 font-medium hover:text-purple-700 transition-colors duration-300">
+                                Privacy Policy
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../../privacy-policy.html"
+                                class="text-xs text-gray-800 font-medium hover:text-purple-700 transition-colors duration-300">
+                                Terms and Conditions
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Help Section -->
+                <div>
+                    <h4 class="text-base text-gray-600 mb-2 font-semibold">Help</h4>
+                    <ul class="space-y-1 ps-4">
+                        <li>
+                            <a href="../../about.html"
+                                class="text-xs text-gray-800 font-medium hover:text-purple-700 transition-colors duration-300">
+                                About
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../../faq.html"
+                                class="text-xs text-gray-800 font-medium hover:text-purple-700 transition-colors duration-300">
+                                FAQs
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../../contact.html"
+                                class="text-xs text-gray-800 font-medium hover:text-purple-700 transition-colors duration-300">
+                                Contact Us
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../../sitemap.html"
+                                class="text-xs text-gray-800 font-medium hover:text-purple-700 transition-colors duration-300">
+                                Sitemap
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Content -->
+            <div class="col-span-12 md:col-span-9">
+                <h2 class="text-xl font-semibold mb-1 flex items-center gap-2">
+                    My Experiences
+                </h2>
+                <p class="text-sm text-gray-700 mb-3">Showcase your best projects and creative work to highlight your
+                    expertise and achievements.
+                </p>
+
+                <!-- Education Form (Hidden by default) -->
+                <div id="educationForm" class="bg-purple-50 p-4 mb-4 rounded hidden">
+                    <form class="grid grid-cols-1 md:grid-cols-2 gap-4 font-inter">
+                        <!-- Company Name -->
+                        <div class="flex flex-col">
+                            <label for="company" class="form-label">
+                                Company Name <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="company" name="company" placeholder="Enter Company Name" required
+                                class="form-control" />
+                        </div>
+
+                        <!-- Job Title -->
+                        <div class="flex flex-col">
+                            <label for="title" class="form-label">
+                                Job Title <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="title" name="title" placeholder="Enter Job Title" required
+                                class="form-control" />
+                        </div>
+
+                        <!-- Responsibilities (full width) -->
+                        <div class="flex flex-col md:col-span-2">
+                            <label for="responsibilities" class="form-label">
+                                Responsibilities <span class="text-red-500">*</span>
+                            </label>
+                            <textarea id="responsibilities" name="responsibilities" rows="3"
+                                placeholder="Describe your responsibilities" required class="form-control"></textarea>
+                        </div>
+
+                        <!-- Employment Type + Start Date + End Date -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:col-span-2">
+                            <!-- Employment Type -->
+                            <div class="flex flex-col">
+                                <label for="employment_type" class="form-label">
+                                    Employment Type <span class="text-red-500">*</span>
+                                </label>
+                                <select id="employment_type" name="employment_type" required class="form-select">
+                                    <option value="">Select Employment Type</option>
+                                    <option value="full_time">Full-Time</option>
+                                    <option value="part_time">Part-Time</option>
+                                    <option value="internship">Internship</option>
+                                    <option value="contract">Contract</option>
+                                    <option value="freelance">Freelance</option>
+                                </select>
+                            </div>
+
+                            <!-- Start Date -->
+                            <div class="flex flex-col">
+                                <label for="start_date" class="form-label">
+                                    Start Date <span class="text-red-500">*</span>
+                                </label>
+                                <input type="month" id="start_date" name="start_date" required class="form-control" />
+                            </div>
+
+                            <!-- End Date -->
+                            <div class="flex flex-col">
+                                <label for="end_date" class="form-label">
+                                    End Date
+                                </label>
+                                <input type="month" id="end_date" name="end_date" class="form-control" />
+                                <!-- Presently Here Checkbox -->
+                                <div class="flex items-center justify-end mt-2">
+                                    <input type="checkbox" id="presently_here" name="presently_here" class="mr-2">
+                                    <label for="presently_here" class="text-sm">Presently Here</label>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Save Button -->
+                        <div class="md:col-span-2 flex justify-end">
+                            <button type="submit"
+                                class="bg-purple-600 hover:bg-purple-700 text-white font-medium px-6 py-2 rounded-md transition">
+                                Save Experience
+                            </button>
+                        </div>
+                    </form>
+
+
+                </div>
+
+                <!-- Education Card (Visible by default) -->
+                <div id="educationCard">
+                    <!-- Experience Card -->
+                    <div
+                        class="bg-white rounded-md shadow border p-4 flex justify-between items-start relative group mb-4">
+                        <div>
+                            <h3 class="text-base font-semibold text-gray-800 mb-1">Google India</h3>
+                            <p class="text-sm text-gray-800 font-medium mb-1">Software Engineer</p>
+                            <p class="text-sm text-gray-700 font-normal">Employment Type:
+                                <span class="font-medium text-gray-900">Full-Time</span>
+                            </p>
+                            <p class="text-sm text-gray-700 font-normal">Start Date:
+                                <span class="font-medium text-gray-900">Jan 2023</span>
+                            </p>
+                            <p class="text-sm text-gray-700 font-normal">End Date:
+                                <span class="font-medium text-gray-900">Present</span>
+                            </p>
+                            <!-- Short Description -->
+                            <p class="text-sm text-gray-600 mt-1">Worked on developing scalable web applications,
+                                collaborated with cross-functional teams, improved application performance, and
+                                contributed to feature design, code reviews, and user-focused solutions.</p>
+                        </div>
+
+                        <div class="relative">
+                            <button class="menu-toggle">
+                                <i class="bi bi-three-dots-vertical text-xl text-gray-600"></i>
+                            </button>
+                            <div
+                                class="menu-dropdown hidden absolute right-0 w-36 bg-white border border-gray-200 rounded-md shadow-xl p-2">
+                                <button
+                                    class="w-full flex items-center px-3 py-1.5 text-sm text-gray-900 hover:bg-gray-100 rounded"
+                                    title="Edit Experience">
+                                    <i class="bi bi-pencil-square mr-2"></i> Edit
+                                </button>
+                                <button
+                                    class="w-full flex items-center px-3 py-1.5 text-sm text-gray-900 hover:bg-gray-100 rounded"
+                                    title="Delete Experience">
+                                    <i class="bi bi-trash mr-2"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Another Experience Card -->
+                    <div
+                        class="bg-white rounded-md shadow border p-4 flex justify-between items-start relative group mb-4">
+                        <div>
+                            <h3 class="text-base font-semibold text-gray-800 mb-1">Microsoft India</h3>
+                            <p class="text-sm text-gray-800 font-medium mb-1">Frontend Developer</p>
+                            <p class="text-sm text-gray-700 font-normal">Employment Type:
+                                <span class="font-medium text-gray-900">Internship</span>
+                            </p>
+                            <p class="text-sm text-gray-700 font-normal">Start Date:
+                                <span class="font-medium text-gray-900">Jun 2022</span>
+                            </p>
+                            <p class="text-sm text-gray-700 font-normal">End Date:
+                                <span class="font-medium text-gray-900">Dec 2022</span>
+                            </p>
+                            <p class="text-sm text-gray-600 mt-1">Developed UI components using React and Tailwind CSS,
+                                assisted in implementing responsive designs, participated in daily scrums, and
+                                collaborated with senior developers on feature enhancements.</p>
+                        </div>
+
+                        <div class="relative">
+                            <button class="menu-toggle">
+                                <i class="bi bi-three-dots-vertical text-xl text-gray-600"></i>
+                            </button>
+                            <div
+                                class="menu-dropdown hidden absolute right-0 w-36 bg-white border border-gray-200 rounded-md shadow-xl p-2">
+                                <button
+                                    class="w-full flex items-center px-3 py-1.5 text-sm text-gray-900 hover:bg-gray-100 rounded"
+                                    title="Edit Experience">
+                                    <i class="bi bi-pencil-square mr-2"></i> Edit
+                                </button>
+                                <button
+                                    class="w-full flex items-center px-3 py-1.5 text-sm text-gray-900 hover:bg-gray-100 rounded"
+                                    title="Delete Experience">
+                                    <i class="bi bi-trash mr-2"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Another Experience Card -->
+                    <div
+                        class="bg-white rounded-md shadow border p-4 flex justify-between items-start relative group mb-4">
+                        <div>
+                            <h3 class="text-base font-semibold text-gray-800 mb-1">Amazon India</h3>
+                            <p class="text-sm text-gray-800 font-medium mb-1">Backend Developer</p>
+                            <p class="text-sm text-gray-700 font-normal">Employment Type:
+                                <span class="font-medium text-gray-900">Full-Time</span>
+                            </p>
+                            <p class="text-sm text-gray-700 font-normal">Start Date:
+                                <span class="font-medium text-gray-900">Feb 2021</span>
+                            </p>
+                            <p class="text-sm text-gray-700 font-normal">End Date:
+                                <span class="font-medium text-gray-900">Dec 2022</span>
+                            </p>
+                            <!-- Short Description -->
+                            <p class="text-sm text-gray-600 mt-1">Built and maintained scalable backend services using
+                                Java and Spring Boot, optimized APIs for performance, collaborated with cross-functional
+                                teams, and implemented robust data processing pipelines.</p>
+                        </div>
+
+                        <div class="relative">
+                            <button class="menu-toggle">
+                                <i class="bi bi-three-dots-vertical text-xl text-gray-600"></i>
+                            </button>
+                            <div
+                                class="menu-dropdown hidden absolute right-0 w-36 bg-white border border-gray-200 rounded-md shadow-xl p-2">
+                                <button
+                                    class="w-full flex items-center px-3 py-1.5 text-sm text-gray-900 hover:bg-gray-100 rounded"
+                                    title="Edit Experience">
+                                    <i class="bi bi-pencil-square mr-2"></i> Edit
+                                </button>
+                                <button
+                                    class="w-full flex items-center px-3 py-1.5 text-sm text-gray-900 hover:bg-gray-100 rounded"
+                                    title="Delete Experience">
+                                    <i class="bi bi-trash mr-2"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating + Button -->
+        <div class="fixed bottom-8 right-4 z-50">
+            <button id="addEducationBtn"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-white shadow-lg hover:bg-gray-950 transition">
+                <i class="bi bi-plus text-3xl"></i>
+            </button>
+        </div>
+    </main>
+
+    <!-- libs: Masonry first, ImagesLoaded second -->
+
+    <script>
+        // Handle toggle for all menus
+        document.querySelectorAll('.menu-toggle').forEach(toggleBtn => {
+            toggleBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+
+                // Close other dropdowns first
+                document.querySelectorAll('.menu-dropdown').forEach(dropdown => {
+                    if (dropdown !== this.nextElementSibling) {
+                        dropdown.classList.add('hidden');
+                    }
+                });
+
+                // Toggle this dropdown
+                this.nextElementSibling.classList.toggle('hidden');
+            });
+        });
+
+        // Close dropdown if click outside
+        document.addEventListener('click', function () {
+            document.querySelectorAll('.menu-dropdown').forEach(dropdown => {
+                dropdown.classList.add('hidden');
+            });
+        });
+    </script>
+    <!-- Script -->
+    <script>
+        const addBtn = document.getElementById("addEducationBtn");
+        const card = document.getElementById("educationCard");
+        const form = document.getElementById("educationForm");
+
+        addBtn.addEventListener("click", () => {
+            // Toggle visibility
+            card.classList.toggle("hidden");
+            form.classList.toggle("hidden");
+
+            // Toggle icon between + and ×
+            const icon = addBtn.querySelector("i");
+            icon.classList.toggle("bi-plus");
+            icon.classList.toggle("bi-x");
+        });
+    </script>
+    <script src="/assets/js/main.js"></script>
+</body>
+
+</html>

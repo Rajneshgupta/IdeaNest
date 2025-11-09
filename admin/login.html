@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login - IdeaNest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="../assets/img/logo/logo.png" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="relative min-h-screen flex items-center justify-center bg-cover bg-center px-4"
+    style="background-image: url('../assets/img/banner/bg-banner.jpg');">
+
+    <!-- Transparent Overlay -->
+    <div class="absolute inset-0 bg-black/50 backdrop-brightness-90"></div>
+
+    <!-- Login Card -->
+    <div class="relative w-full max-w-md bg-white backdrop-blur-md rounded-md shadow-2xl p-8 z-10">
+
+        <!-- Logo / Header -->
+        <div class="text-center mb-4">
+            <a href="../index.html"
+                class="w-16 h-16 mx-auto rounded-full overflow-hidden flex items-center justify-center bg-gray-50">
+                <img src="../assets/img/logo/logo.png" alt="IdeaNest Logo" class="w-16 h-16 object-contain">
+            </a>
+            <h2 class="text-2xl font-bold text-gray-800 mt-2">Welcome Back</h2>
+            <p class="text-sm text-gray-500">Sign in to Admin</p>
+        </div>
+
+        <!-- Form -->
+        <form action="#" class="space-y-4">
+            <div>
+                <label class="form-label">
+                    Email Address<span class="text-red-600">*</span>
+                </label>
+                <input type="email" name="email" placeholder="Enter Email Address" class="form-control" required />
+            </div>
+
+            <div class="relative">
+                <label class="form-label">
+                    Password <span class="text-red-600">*</span>
+                </label>
+                <input type="password" id="password" name="password" placeholder="Enter Password" class="form-control"
+                    required />
+                <i id="togglePassword" class="bi bi-eye absolute right-3 top-9 text-gray-500 cursor-pointer"></i>
+            </div>
+
+            <div class="flex items-center justify-between text-sm">
+                <label class="flex items-center space-x-2">
+                    <input type="checkbox" class="accent-purple-600 w-4 h-4" />
+                    <span>Remember me</span>
+                </label>
+                <a href="../forget_password/index.html" class="text-purple-600 hover:underline">Forgot Password?</a>
+            </div>
+
+            <button type="submit"
+                class="w-full bg-purple-600 text-white py-2.5 rounded-md hover:bg-purple-700 transition font-medium shadow-sm">
+                Login
+            </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="flex items-center my-3">
+            <hr class="flex-1 border-gray-300" />
+            <span class="px-3 text-sm text-gray-400">OR</span>
+            <hr class="flex-1 border-gray-300" />
+        </div>
+
+        <!-- Social Login -->
+        <div class="grid grid-cols-2 gap-3">
+            <button
+                class="flex items-center justify-center border border-gray-300 py-2.5 rounded-md hover:bg-gray-50 transition">
+                <img src="https://www.svgrepo.com/show/355037/google.svg" alt="Google" class="w-5 h-5 mr-2" />
+                Google
+            </button>
+            <button
+                class="flex items-center justify-center border border-gray-300 py-2.5 rounded-md hover:bg-gray-50 transition">
+                <img src="https://www.svgrepo.com/show/448224/facebook.svg" alt="Facebook" class="w-5 h-5 mr-2" />
+                Facebook
+            </button>
+        </div>
+
+        <!-- Signup link -->
+        <p class="text-center text-sm text-gray-500 mt-5">
+            Don’t have an account?
+            <a href="../user/register.html" class="text-purple-600 hover:underline font-medium">Sign Up</a>
+        </p>
+    </div>
+    <script>
+        const passwordInput = document.getElementById("password");
+        const togglePassword = document.getElementById("togglePassword");
+        const forgotBtn = document.getElementById("forgotBtn");
+
+        togglePassword.addEventListener("click", () => {
+            const type = passwordInput.type === "password" ? "text" : "password";
+            passwordInput.type = type;
+            togglePassword.classList.toggle("bi-eye");
+            togglePassword.classList.toggle("bi-eye-slash");
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQS | IdeaNest</title>
+    <link rel="icon" type="image/png" href="./assets/img/logo/logo.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- HEADER -->
+    <header class="fixed top-0 left-0 w-full bg-white shadow-md z-50 px-4 md:px-12 lg:px-20">
+        <div class="flex items-center justify-between py-2">
+            <!-- Logo -->
+            <div class="flex items-center justify-center sm:justify-start mb-2">
+                <a href="./index.html" class="inline-block">
+                    <img src="./assets/img/logo/logo.png" alt="Logo" class="w-9 object-contain" />
+                </a>
+            </div>
+
+            <!-- Desktop Nav + Buttons -->
+            <div class="hidden md:flex items-center gap-6">
+                <nav class="flex space-x-8 font-medium text-gray-700 text-[15px]">
+                    <a href="index.html" class="hover:text-purple-700 transition">Home</a>
+                    <a href="about.html" class="hover:text-purple-700 transition">About</a>
+                    <a href="blog.html" class="text-purple-600 font-semibold">Blogs</a>
+                    <a href="career.html" class="hover:text-purple-700 transition">Career</a>
+                    <a href="contact.html" class="hover:text-purple-700 transition">Contact Us</a>
+                </nav>
+                <div class="flex gap-3">
+                    <button
+                        class="px-4 py-1.5 border border-purple-600 rounded-lg text-purple-600 hover:bg-purple-50 transition">Login</button>
+                    <button class="px-4 py-1.5 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition">Sign
+                        Up</button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-3xl text-gray-700 focus:outline-none">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden bg-white border-t border-gray-200 shadow-md md:hidden">
+            <nav class="flex flex-col px-6 py-4 space-y-3 text-gray-700 font-medium">
+                <a href="index.html" class="hover:text-purple-700">Home</a>
+                <a href="about.html" class="hover:text-purple-700">About</a>
+                <a href="blog.html" class="text-purple-600 font-semibold">Blogs</a>
+                <a href="career.html" class="hover:text-purple-700">Career</a>
+                <a href="contact.html" class="hover:text-purple-700">Contact Us</a>
+
+                <div class="flex flex-col space-y-2 pt-3 border-t border-gray-100">
+                    <button
+                        class="px-4 py-1.5 border border-purple-600 rounded-lg text-purple-600 hover:bg-purple-50 transition">Login</button>
+                    <button class="px-4 py-1.5 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition">Sign
+                        Up</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="relative pt-28 pb-14 bg-purple-600 text-white text-center">
+        <div class="absolute inset-0 bg-black opacity-25"></div>
+        <div class="relative z-10 px-4">
+            <!-- Breadcrumb -->
+            <nav class="text-white text-sm mb-3 flex justify-center gap-2">
+                <a href="index.html" class="hover:underline">Home</a>
+                <span>/</span>
+                <span class="font-semibold">FAQs</span>
+            </nav>
+
+            <!-- Main Heading -->
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Frequently Asked Questions</h1>
+
+            <!-- Subheading -->
+            <p class="text-lg md:text-xl max-w-3xl mx-auto">
+                Learn more about joining Pinterest, our hiring process, and what it’s like to work here.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- Main Section -->
+    <section class="py-12 px-4 md:px-10 lg:px-16">
+        <div class="grid md:grid-cols-12 gap-6">
+            <!-- Left Sidebar: Category Tabs -->
+            <div class="md:col-span-3 border p-2 rounded-md shadow-md">
+                <div class="flex md:flex-col flex-wrap gap-3 md:gap-4">
+                    <button
+                        class="tab-btn px-6 py-2 bg-blue-600 text-white rounded-md font-medium shadow hover:shadow-md transition w-full text-left"
+                        data-tab="general">Culture & Values</button>
+                    <button
+                        class="tab-btn px-6 py-2 bg-gray-200 text-gray-700 rounded-md font-medium hover:bg-blue-100 transition w-full text-left"
+                        data-tab="products">Hiring Process</button>
+                    <button
+                        class="tab-btn px-6 py-2 bg-gray-200 text-gray-700 rounded-md font-medium hover:bg-blue-100 transition w-full text-left"
+                        data-tab="shipping">Benefits & Perks
+                    </button>
+                    <button
+                        class="tab-btn px-6 py-2 bg-gray-200 text-gray-700 rounded-md font-medium hover:bg-blue-100 transition w-full text-left"
+                        data-tab="life">Life at IdeaNest
+                    </button>
+                    <button
+                        class="tab-btn px-6 py-2 bg-gray-200 text-gray-700 rounded-md font-medium hover:bg-blue-100 transition w-full text-left"
+                        data-tab="technology">Technical Careers
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Content: FAQs -->
+            <div class="md:col-span-9">
+                <!-- General -->
+                <div class="faq-section hidden" id="general">
+                    <div class="bg-white rounded-md shadow-md px-6 py-3">
+
+                        <!-- FAQ 6 -->
+                        <div class="border-b border-gray-200">
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">What are IdeaNest core values?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">Our values include creativity, collaboration, and positivity in all that
+                                    we do.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 7 -->
+                        <div class="border-b border-gray-200">
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">How does IdeaNest support work-life
+                                    balance?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">We provide flexible schedules, wellness programs, and remote options.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 8 -->
+                        <div class="border-b border-gray-200">
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">What’s the team culture like?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4"> IdeaNestfosters a supportive and diverse environment where everyone
+                                    belongs.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 9 -->
+                        <div class="border-b border-gray-200">
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">How do you promote inclusion?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">We have employee resource groups and DEI initiatives that make a
+                                    difference.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 10 -->
+                        <div>
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">How can I learn more?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">Visit our careers blog for stories from Pinployees around the world.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products -->
+                <div class="faq-section hidden" id="products">
+                    <div class="bg-white rounded-md shadow-md px-6 py-3">
+                        <!-- FAQ 1 -->
+                        <div class="border-b border-gray-200">
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">How do I apply for a job?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">You can apply directly on our careers page under open roles.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 2 -->
+                        <div class="border-b border-gray-200">
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">What is the interview process?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">The process typically includes an initial screening and interviews.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 3 -->
+                        <div class="border-b border-gray-200">
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">How long does it take to hear
+                                    back?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">We usually respond within 1–2 weeks of your application.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 4 -->
+                        <div class="border-b border-gray-200">
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">Do you offer remote interviews?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">Yes, all interviews are conducted virtually when needed.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 5 -->
+                        <div>
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">Can I reapply if rejected?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">Yes, we encourage you to apply again after 6 months.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shipping -->
+                <div class="faq-section hidden" id="shipping">
+                    <div class="bg-white rounded-md shadow-md px-6 py-3">
+                        <!-- FAQ 1 -->
+                        <div class="border-b border-gray-200">
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">What benefits does IdeaNest
+                                    offer?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">We offer health, dental, vision, parental leave, and more.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 2 -->
+                        <div class="border-b border-gray-200">
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">Is there a retirement plan?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">Yes, we provide retirement savings and matching programs.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 3 -->
+                        <div class="border-b border-gray-200">
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">Do employees get equity?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">Yes, all employees receive stock options as part of total compensation.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 4 -->
+                        <div class="border-b border-gray-200">
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">What about wellness benefits?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">We offer mental health days, therapy support, and gym reimbursements.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 5 -->
+                        <div>
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">Are benefits the same globally?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">They vary by region but all employees receive competitive benefits.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support -->
+                <div class="faq-section hidden" id="life">
+                    <div class="bg-white rounded-md shadow-md px-6 py-3">
+                        <div class="border-b border-gray-200">
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">What’s a typical day like?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">Collaborative meetings, creative problem-solving, and pinspiration!</p>
+                            </div>
+                        </div>
+
+                        <div class="border-b border-gray-200">
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">Are there learning opportunities?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">We provide internal courses and leadership programs.</p>
+                            </div>
+                        </div>
+
+                        <div class="border-b border-gray-200">
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">Do you offer global relocation?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">Yes, for some roles we offer relocation support.</p>
+                            </div>
+                        </div>
+
+                        <div class="border-b border-gray-200">
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">How does IdeaNest support
+                                    growth?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">We offer mentorship and clear growth paths for each role.</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">What makes IdeaNest unique?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">Our mission-driven culture and creativity-focused teams.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support -->
+                <div class="faq-section hidden" id="technology">
+                    <div class="bg-white rounded-md shadow-md px-6 py-3">
+                        <div class="border-b border-gray-200">
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">What technologies does IdeaNest
+                                    use?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">We work with Python, React, Java, and machine learning tools.</p>
+                            </div>
+                        </div>
+
+                        <div class="border-b border-gray-200">
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">Do you hire fresh graduates?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">Yes! We offer internships and entry-level positions.</p>
+                            </div>
+                        </div>
+
+                        <div class="border-b border-gray-200">
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">Can I contribute to open-source?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">Absolutely, we encourage open-source collaboration.</p>
+                            </div>
+                        </div>
+
+                        <div class="border-b border-gray-200">
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">Are there tech meetups or
+                                    hackathons?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">Yes, IdeaNestregularly hosts and sponsors tech events.</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <button onclick="toggleFAQ(this)"
+                                class="w-full text-left py-4 flex justify-between items-center">
+                                <span class="text-lg font-medium text-gray-800">Where can I view open tech roles?</span>
+                                <svg class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 text-gray-600">
+                                <p class="pb-4">Visit our Careers → Tech section for current openings.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-300 pt-12 pb-6 px-4 sm:px-6 md:px-12 lg:px-20">
+        <div class="">
+            <!-- Top Section -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 pb-8 border-b border-gray-700">
+                <!-- Left Logo + Social (span 2 columns on large screens) -->
+                <div class="text-center sm:text-left lg:col-span-2">
+                    <div class="flex items-center justify-center sm:justify-start mb-2">
+                        <img src="./assets/img/logo/logo.png" alt="Logo" class="w-9 object-contain" />
+                    </div>
+                    <p class="text-sm mb-6 px-3 sm:px-0 text-gray-100 leading-relaxed">
+                        Empowering creativity and innovation through shared ideas, collaboration, and a vibrant
+                        community that inspires individuals to dream, create, and achieve meaningful success together
+                        every single day.
+                    </p>
+                    <div class="flex justify-center sm:justify-start space-x-3">
+                        <a href="#"
+                            class="w-10 h-10 flex items-center justify-center border border-gray-500 rounded-full hover:bg-purple-700 hover:text-white transition">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 flex items-center justify-center border border-gray-500 rounded-full hover:bg-purple-700 hover:text-white transition">
+                            <i class="bi bi-twitter"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 flex items-center justify-center border border-gray-500 rounded-full hover:bg-purple-700 hover:text-white transition">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 flex items-center justify-center border border-gray-500 rounded-full hover:bg-purple-700 hover:text-white transition">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Company -->
+                <div class="text-center sm:text-left">
+                    <h3 class="text-white font-semibold text-lg mb-3">Company</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="./about.html" class="hover:text-purple-700 transition">About</a></li>
+                        <li><a href="./blog.html" class="hover:text-purple-700 transition">Blogs</a></li>
+                        <li><a href="./contact.html" class="hover:text-purple-700 transition">Contact Us</a></li>
+                        <li><a href="./career.html" class="hover:text-purple-700 transition">Careers</a></li>
+                        <li><a href="./faq.html" class="hover:text-purple-700 transition">FAQs</a></li>
+                        <li><a href="./sitemap.html" class="hover:text-purple-700 transition">Sitemap</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div class="text-center sm:text-left">
+                    <h3 class="text-white font-semibold text-lg mb-3">Legal</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="./privacy-policy.html" class="hover:text-purple-700 transition">Privacy Policy</a>
+                        </li>
+                        <li><a href="./privacy-policy.html" class="hover:text-purple-700 transition">Terms of
+                                Service</a></li>
+                        <li><a href="./privacy-policy.html" class="hover:text-purple-700 transition">Cookie Policy</a>
+                        </li>
+                        <li><a href="./privacy-policy.html" class="hover:text-purple-700 transition">Licenses</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categories -->
+                <div class="text-center sm:text-left">
+                    <h3 class="text-white font-semibold text-lg mb-3">Categories</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-purple-700 transition">Design</a></li>
+                        <li><a href="#" class="hover:text-purple-700 transition">Technology</a></li>
+                        <li><a href="#" class="hover:text-purple-700 transition">Marketing</a></li>
+                        <li><a href="#" class="hover:text-purple-700 transition">Inspiration</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Section -->
+            <div
+                class="flex flex-col md:flex-row justify-between items-center mt-4 text-sm text-gray-400 text-center md:text-left gap-2">
+                <p>© 2025 IdeaNest. All rights reserved.</p>
+                <p>Built with ❤️ by IdeaNest Team</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- SCRIPT -->
+    <script>
+        const menuBtn = document.getElementById("menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        menuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+    </script>
+    <script>
+        // Toggle Tabs
+        const tabBtns = document.querySelectorAll(".tab-btn");
+        const tabSections = document.querySelectorAll(".faq-section");
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                // hide all sections
+                tabSections.forEach(sec => sec.classList.add("hidden"));
+                document.getElementById(btn.dataset.tab).classList.remove("hidden");
+
+                // reset all buttons
+                tabBtns.forEach(b => {
+                    b.classList.remove("bg-purple-900", "text-white");
+                    b.classList.add("bg-gray-200", "text-gray-700"); // inactive style
+                });
+
+                // active button
+                btn.classList.remove("bg-gray-200", "text-gray-700");
+                btn.classList.add("bg-purple-900", "text-white");
+            });
+        });
+
+        // Default tab open
+        tabBtns[0].click();
+
+        // Toggle Accordion
+        function toggleFAQ(button) {
+            const content = button.nextElementSibling;
+            const svg = button.querySelector("svg");
+
+            if (content.style.maxHeight && content.style.maxHeight !== "0px") {
+                content.style.maxHeight = "0px";
+                svg.classList.remove("rotate-180");
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                svg.classList.add("rotate-180");
+            }
+        }
+    </script>
+</body>
+
+</html>

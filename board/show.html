@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ideanest | Board Show</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="../assets/img/logo/logo.png" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        /* Custom Shadow for cards */
+        .custom-shadow {
+            box-shadow: 0px 3px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Sidebar active state */
+        .sidebar-active {
+            background: #f3f4f6;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+    <!-- ===== Left Sidebar (desktop) ===== -->
+    <aside
+        class="hidden md:flex fixed top-0 left-0 h-screen w-20 bg-white border-r border-gray-200 shadow-md flex-col justify-between z-40">
+
+        <!-- Top Icons -->
+        <div class="flex flex-col items-center mt-4 space-y-6">
+            <a href="../index.html" class="pb-4"><img src="/assets/img/logo/logo.png" alt="Logo"
+                    class="h-10 w-10 object-contain rounded-full overflow-hidden"></a>
+            <a href="../index.html" class="p-2 text-dark-800 hover:text-purple-800"><i
+                    class="bi bi-house text-2xl"></i></a>
+            <a href="../explore.html" class="p-2 text-dark-800 hover:text-purple-800"><i
+                    class="bi bi-compass text-2xl"></i></a>
+            <a href="../user/post/create.html" class="p-2 text-dark-800 hover:text-purple-800"><i
+                    class="bi bi-plus-square" style="font-size: 1.40rem;"></i></a>
+            <a href="../user/notification.html" class="p-2 text-dark-800 hover:text-purple-800"><i
+                    class="bi bi-bell text-2xl"></i></a>
+            <a href="../user/inbox.html" class="p-2 text-dark-800 hover:text-purple-800"><i
+                    class="bi bi-chat-dots text-2xl"></i></a>
+        </div>
+
+        <!-- Bottom Icons -->
+        <div class="flex flex-col items-center mb-4 space-y-6">
+            <a href="../user/setting/profile.html" class="p-2 text-dark-800 hover:text-purple-800"><i
+                    class="bi bi-gear text-2xl"></i></a>
+            <a href="../about.html" class="p-2 text-dark-800 hover:text-purple-800"><i
+                    class="bi bi-three-dots text-2xl"></i></a>
+        </div>
+    </aside>
+
+    <!-- ===== Bottom Icon Bar (mobile) ===== -->
+    <nav
+        class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-200 shadow-md flex justify-around items-center py-2 md:hidden">
+        <a href="../index.html" class="text-dark-800 hover:text-blue-500"><i class="bi bi-house text-2xl"></i></a>
+        <a href="../explore.html" class="text-dark-800 hover:text-blue-500"><i class="bi bi-compass text-2xl"></i></a>
+        <a href="../user/post/create.html" class="text-dark-800 hover:text-blue-500"><i
+                class="bi bi-plus-square text-2xl"></i></a>
+        <a href="../user/notification.html" class="text-dark-800 hover:text-blue-500"><i
+                class="bi bi-bell text-2xl"></i></a>
+        <a href="../useR/inbox.html" class="text-dark-800 hover:text-blue-500"><i
+                class="bi bi-envelope text-2xl"></i></a>
+    </nav>
+
+    <!-- ===== Top Header ===== -->
+    <header
+        class="fixed top-0 left-0 md:left-20 right-0 z-30 flex items-center gap-3 sm:px-6 px-4 py-3 bg-white shadow-md">
+        <!-- Search with dropdown -->
+        <div class="relative flex-1">
+            <div class="flex items-center bg-gray-100 rounded-lg h-11 px-3">
+                <i class="bi bi-search text-gray-600 text-lg mr-2"></i>
+                <input id="searchInput" type="text" placeholder="Search"
+                    class="w-full bg-transparent border-none outline-none text-sm placeholder-gray-500">
+            </div>
+            <!-- Dropdown suggestions -->
+            <div id="searchDropdown"
+                class="hidden absolute left-0 mt-1 w-full bg-white border border-gray-200 rounded-lg shadow-lg">
+                <a href="#" class="block px-4 py-2 hover:bg-gray-100 text-sm">Result 1</a>
+                <a href="#" class="block px-4 py-2 hover:bg-gray-100 text-sm">Result 2</a>
+                <a href="#" class="block px-4 py-2 hover:bg-gray-100 text-sm">Result 3</a>
+            </div>
+        </div>
+
+        <!-- Profile Dropdown -->
+        <div id="profileMenu" class="relative flex items-center gap-2 cursor-pointer select-none">
+            <!-- Profile Image -->
+            <div class="w-10 h-10 rounded-full overflow-hidden border border-purple-600 p-[2px]">
+                <img src="/assets/img/logo/user.png" alt="Profile" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Name and Destination -->
+            <div class="hidden md:flex flex-col">
+                <span class="font-medium text-dark-700">Rajneesh Gupta</span>
+                <span class="text-xs text-gray-500">Designer</span>
+            </div>
+
+            <!-- Chevron -->
+            <i class="bi bi-chevron-down text-gray-600 text-base hidden md:inline"></i>
+
+            <!-- Dropdown Menu -->
+            <div id="profileDropdown"
+                class="hidden absolute right-0 top-full mt-2 w-48 bg-white border border-gray-200 rounded-md p-2 shadow-lg">
+                <a href="../user-details.html" class="block px-4 py-2 text-sm hover:bg-gray-100 rounded"><i
+                        class="bi bi-person text-sm mr-2"></i>Profile</a>
+                <a href="../user/setting/profile.html" class="block px-4 py-2 text-sm hover:bg-gray-100 rounded"><i
+                        class="bi bi-gear text-sm mr-2"></i>Settings</a>
+                <a href="../user/support-tickets/index.html"
+                    class="block px-4 py-2 text-sm hover:bg-gray-100 rounded"><i
+                        class="bi bi-ticket text-sm mr-2"></i>Tickets</a>
+                <a href="../admin/login.html" class="block px-4 py-2 text-sm hover:bg-gray-100 rounded"><i
+                        class="bi bi-box-arrow-left text-sm mr-2"></i>Relogin
+                    as Admin</a>
+                <a href="../user/login.html" class="block px-4 py-2 text-sm hover:bg-gray-100 rounded"><i
+                        class="bi bi-box-arrow-right text-sm mr-2"></i>Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-[4.3rem] md:ml-20 sm:px-6 px-4 sm:pb-5 pb-14">
+        <!-- horizontal scroll container -->
+        <div class="flex justify-between items-center py-5">
+            <div class="">
+                <div class="flex items-center space-x-2 text-sm text-gray-600">
+                    <span class="font-medium text-gray-800">Jignesh Solanki</span>
+                    <span>/</span>
+                    <a href="#" class="text-purple-600 hover:underline">Boards</a>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <h1 class="text-2xl font-semibold text-gray-900">Apartments</h1>
+                    <div class="">
+                        <span
+                            class="px-2 py-0.5 text-xs font-medium bg-gray-100 border border-gray-300 text-gray-700 rounded-full">
+                            Public
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+            <!-- Make sure Tailwind CSS and Bootstrap Icons are included in your project -->
+            <div class="relative">
+                <button class="menu-toggle">
+                    <i class="bi bi-three-dots-vertical text-xl text-gray-600"></i>
+                </button>
+                <div
+                    class="menu-dropdown hidden absolute right-0 w-36 z-50 bg-white border border-gray-200 rounded-md shadow-xl p-2">
+                    <button class="w-full flex items-center px-3 py-1.5 text-sm text-gray-900 hover:bg-gray-100 rounded"
+                        title="Delete Experience"><i class="bi bi-pencil-square mr-2"></i> Edit</button>
+                    <button class="w-full flex items-center px-3 py-1.5 text-sm text-gray-900 hover:bg-gray-100 rounded"
+                        title="Delete Experience"><i class="bi bi-trash mr-2"></i> Delete</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="masonry" class="masonry grid gap-4">
+            <template id="masonry-template">
+                <div class="masonry-item group mb-2">
+                    <img class="w-full h-auto block" loading="lazy">
+                    <div class="card-overlay p-3">
+                        <button class="save-btn">Save</button>
+                        <div class="action-wrap">
+                            <button class="arrow-btn" aria-expanded="false"><i class="bi bi-upload"></i></button>
+                            <div class="share-panel">
+                                <div class="share-panel-header">
+                                    <a href="#" class="share-icon">
+                                        <i class="bi bi-link-45deg"></i>
+                                        <span>Copy</span>
+                                    </a>
+                                    <a href="#" class="share-icon whatsapp">
+                                        <i class="bi bi-whatsapp"></i>
+                                        <span>WhatsApp</span>
+                                    </a>
+                                    <a href="#" class="share-icon messenger">
+                                        <i class="bi bi-messenger"></i>
+                                        <span>Messenger</span>
+                                    </a>
+                                    <a href="#" class="share-icon facebook">
+                                        <i class="bi bi-facebook"></i>
+                                        <span>Facebook</span>
+                                    </a>
+                                    <a href="#" class="share-icon twitter">
+                                        <i class="bi bi-twitter-x"></i>
+                                        <span>X</span>
+                                    </a>
+                                </div>
+
+                                <div class="share-search">
+                                    <input type="text" class="form-control" placeholder="Search by name or email">
+                                </div>
+                                <div class="share-list pb-5">
+                                    <a href="#">
+                                        <div class="flex gap-2 items-center">
+                                            <span> <img src="https://picsum.photos/40?1"></span>
+                                            <div class="">
+                                                <h6>Quotes (Motivational Words)</h6>
+                                                <span class="text-xs text-gray-500 font-light">@therandomvibez</span>
+                                            </div>
+                                        </div>
+                                        <div class="">
+                                            <button class="text-blue-600">Send</button>
+                                        </div>
+                                    </a>
+
+                                    <a href="#">
+                                        <div class="flex gap-2 items-center">
+                                            <span> <img src="https://picsum.photos/40?1"></span>
+                                            <div class="">
+                                                <h6>Dribbble</h6>
+                                                <span class="text-xs text-gray-500 font-light">@dribbble</span>
+                                            </div>
+                                        </div>
+                                        <div class="">
+                                            <button class="text-blue-600">Send</button>
+                                        </div>
+                                    </a>
+
+                                    <a href="#">
+                                        <div class="flex gap-2 items-center">
+                                            <span> <img src="https://picsum.photos/40?1"></span>
+                                            <div class="">
+                                                <h6>Apartment Therapy</h6>
+                                                <span class="text-xs text-gray-500 font-light">@apttherapy</span>
+                                            </div>
+                                        </div>
+                                        <div class="">
+                                            <button class="text-blue-600">Send</button>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="../user/post/show.html" class="card-link" aria-label="Open card"></a>
+                </div>
+            </template>
+        </div>
+    </main>
+    <script>
+        // Handle toggle for all menus
+        document.querySelectorAll('.menu-toggle').forEach(toggleBtn => {
+            toggleBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+
+                // Close other dropdowns first
+                document.querySelectorAll('.menu-dropdown').forEach(dropdown => {
+                    if (dropdown !== this.nextElementSibling) {
+                        dropdown.classList.add('hidden');
+                    }
+                });
+
+                // Toggle this dropdown
+                this.nextElementSibling.classList.toggle('hidden');
+            });
+        });
+
+        // Close dropdown if click outside
+        document.addEventListener('click', function () {
+            document.querySelectorAll('.menu-dropdown').forEach(dropdown => {
+                dropdown.classList.add('hidden');
+            });
+        });
+    </script>
+    <!-- libs: Masonry first, ImagesLoaded second -->
+    <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
+    <script src="https://unpkg.com/imagesloaded@4/imagesloaded.pkgd.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+</body>
+
+</html>
